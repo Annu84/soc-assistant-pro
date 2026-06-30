@@ -1,5 +1,10 @@
 # SOC Assistant Pro 🛡️🤖
 
+![Dashboard Preview](docs/dashboard.png)
+
+> **Watch the Live AI Analysis:**  
+> ![Project Demo](docs/demo.webp)
+
 A professional-grade, AI-powered Security Operations Center (SOC) dashboard. This tool analyzes raw security logs, automatically detects sophisticated attack patterns, and uses a local LLM to provide detailed explanations and response directives.
 
 ## ✨ Key Features
