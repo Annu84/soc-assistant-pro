@@ -1,7 +1,6 @@
+streamlit
+pandas
 sentence-transformers
 chromadb
 groq
 python-dotenv
-streamlit
-fastapi
-pandas
