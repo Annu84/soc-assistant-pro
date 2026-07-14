@@ -5,6 +5,22 @@ from groq import Groq
 from dotenv import load_dotenv
 load_dotenv()
 import streamlit as st
+print("Step 1")
+import os
+
+print("Step 2")
+import chromadb
+
+print("Step 3")
+from sentence_transformers import SentenceTransformer
+
+print("Step 4")
+from groq import Groq
+
+print("Step 5")
+import streamlit as st
+
+print("Step 6")
 
 @st.cache_resource
 def get_embedder():
