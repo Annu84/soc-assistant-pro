@@ -30,20 +30,11 @@ if st.button("▶ Run Security Scan", type="primary"):
     detector = __import__("4_anomaly_detector")
     st.write("Detector imported")
 
-    detect_anomalies = detector.detect_anomalies
+    # COMMENT THESE TWO LINES
+    # ai_analyst = __import__("5_ai_analyst")
+    # get_explanation = ai_analyst.get_explanation
 
-    try:
-        ai_analyst = __import__("5_ai_analyst")
-        st.write("AI analyst imported")
-    except Exception as e:
-        st.exception(e)
-        st.stop()
-
-    get_explanation = ai_analyst.get_explanation
-
-    with st.spinner("Detecting anomalies..."):
-        raw_events = detect_anomalies()
-
+    raw_events = detector.detect_anomalies()
     st.write(raw_events)
 
 incidents = st.session_state.get("incidents", [])
