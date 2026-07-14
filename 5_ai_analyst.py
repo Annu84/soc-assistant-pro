@@ -26,7 +26,14 @@ def get_chroma():
 @st.cache_resource
 def get_groq():
     # Works locally (.env) and on Streamlit Cloud (Secrets)
-    api_key = st.secrets.get("GROQ_API_KEY", os.getenv("GROQ_API_KEY"))
+    api_key = None
+    try:
+        api_key = st.secrets.get("GROQ_API_KEY")
+    except Exception:
+        pass  # No secrets.toml — fall back to .env
+
+    if not api_key:
+        api_key = os.getenv("GROQ_API_KEY")
 
     if not api_key:
         raise RuntimeError(
