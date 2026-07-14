@@ -25,18 +25,22 @@ col2.metric("Known IPs", unique_ips)
 
 # --- Run scan ---
 if st.button("▶ Run Security Scan", type="primary"):
-    detector = __import__('4_anomaly_detector')
+    st.write("Button clicked")
+
+    detector = __import__("4_anomaly_detector")
+    st.write("Detector imported")
+
     detect_anomalies = detector.detect_anomalies
-    ai_analyst = __import__('5_ai_analyst')
+
+    ai_analyst = __import__("5_ai_analyst")
+    st.write("AI analyst imported")
+
     get_explanation = ai_analyst.get_explanation
-    with st.spinner("Detecting anomalies and generating AI analysis..."):
+
+    with st.spinner("Detecting anomalies..."):
         raw_events = detect_anomalies()
-        incidents = []
-        for event in raw_events:
-            explanation_text = get_explanation(event)
-            incidents.append({"event": event, "analysis": explanation_text})
-        st.session_state["incidents"] = incidents
-        st.session_state["scan_time"] = datetime.now().strftime("%H:%M:%S")
+
+    st.write(raw_events)
 
 incidents = st.session_state.get("incidents", [])
 col3.metric("Active Alerts", len(incidents))
