@@ -2,42 +2,59 @@ import streamlit as st
 import pandas as pd
 from datetime import datetime
 
-# These use the same numbered-file import trick your original backend used,
-# since Python module names can't start with digits.
-
-
 st.set_page_config(page_title="SOC Assistant", layout="wide")
 
 st.title("🛡️ SOC Assistant")
 st.caption("AI-assisted log analysis, threat detection, and incident triage")
 
-# --- Top stats row ---
+# ---------- Top stats ----------
 try:
     df = pd.read_csv("data/sample_logs.csv")
     total_logs = len(df)
     unique_ips = df["ip"].nunique()
 except FileNotFoundError:
-    total_logs, unique_ips = 0, 0
+    total_logs = 0
+    unique_ips = 0
 
 col1, col2, col3 = st.columns(3)
+
 col1.metric("Total Logs", total_logs)
 col2.metric("Known IPs", unique_ips)
 
-# --- Run scan ---
+# ---------- Scan Button ----------
 if st.button("▶ Run Security Scan", type="primary"):
-    st.write("Button clicked")
 
-    detector = __import__("4_anomaly_detector")
-    st.write("Detector imported")
+    try:
+        detector = __import__("4_anomaly_detector")
+        detect_anomalies = detector.detect_anomalies
 
-    # COMMENT THESE TWO LINES
-    # ai_analyst = __import__("5_ai_analyst")
-    # get_explanation = ai_analyst.get_explanation
+        ai_analyst = __import__("5_ai_analyst")
+        get_explanation = ai_analyst.get_explanation
 
-    raw_events = detector.detect_anomalies()
-    st.write(raw_events)
+        with st.spinner("Scanning logs and generating AI analysis..."):
+
+            raw_events = detect_anomalies()
+
+            incidents = []
+
+            for event in raw_events:
+
+                explanation = get_explanation(event)
+
+                incidents.append({
+                    "event": event,
+                    "analysis": explanation
+                })
+
+            st.session_state["incidents"] = incidents
+            st.session_state["scan_time"] = datetime.now().strftime("%H:%M:%S")
+
+    except Exception as e:
+        st.error(f"Error: {e}")
+        st.exception(e)
 
 incidents = st.session_state.get("incidents", [])
+
 col3.metric("Active Alerts", len(incidents))
 
 if "scan_time" in st.session_state:
@@ -45,12 +62,12 @@ if "scan_time" in st.session_state:
 
 st.divider()
 
-# --- Incident list ---
+# ---------- Results ----------
 if not incidents:
     st.info("No scan run yet. Click 'Run Security Scan' above to analyze current logs.")
 else:
-    for i, incident in enumerate(incidents, 1):
+    for i, incident in enumerate(incidents, start=1):
         with st.container(border=True):
-            st.markdown(f"**Incident {i}**")
-            st.text(incident["event"])
+            st.markdown(f"### Incident {i}")
+            st.code(incident["event"])
             st.markdown(incident["analysis"])
