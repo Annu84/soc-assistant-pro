@@ -4,9 +4,6 @@ venv/
 __pycache__/
 *.pyc
 
-# Vector DB & Data
-chroma_db/
-data/sample_logs.csv
 
 # Node.js / Next.js
 frontend/node_modules/
