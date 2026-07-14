@@ -1,6 +1,6 @@
 import os
 import chromadb
-from sentence_transformers import SentenceTransformer
+# from sentence_transformers import SentenceTransformer
 from groq import Groq
 from dotenv import load_dotenv
 load_dotenv()
@@ -22,9 +22,9 @@ import streamlit as st
 
 print("Step 6")
 
-@st.cache_resource
-def get_embedder():
-    return SentenceTransformer("all-MiniLM-L6-v2")
+# @st.cache_resource
+# def get_embedder():
+#     return SentenceTransformer("all-MiniLM-L6-v2")
 
 @st.cache_resource
 def get_chroma():
@@ -45,12 +45,7 @@ def get_explanation(event_text):
     except Exception:
         return "Knowledge base not found. Please run 3_build_vector_db.py first."
 
-    query_embedding = embedder.encode(event_text).tolist()
-
-    results = collection.query(
-        query_embeddings=[query_embedding],
-        n_results=2
-    )
+    context = "Brute force attack detected."
 
     matched_patterns = results["documents"][0]
     context = "\n".join(matched_patterns)
