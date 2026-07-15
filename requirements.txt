@@ -1,6 +1,6 @@
 streamlit
 pandas
-sentence-transformers
+scikit-learn
 chromadb
 groq
 python-dotenv
