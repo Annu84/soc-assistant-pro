@@ -8,6 +8,9 @@ An AI-assisted Security Operations Center (SOC) dashboard that analyzes raw secu
 - **Live AI Analysis** — uses Groq's API (Llama 3.1 8B) to generate structured, human-readable incident explanations and recommended actions.
 - **Single-File Dashboard** — a lightweight Streamlit app, no separate frontend/backend servers to run.
 
+## 🔗 Live Demo
+https://soc-assistant-pro-1.onrender.com/
+
 ## 🛠️ Technology Stack
 - **AI:** Groq API (`llama-3.1-8b-instant`) for analysis, `sentence-transformers` (`all-MiniLM-L6-v2`) for local embeddings
 - **Vector Store:** ChromaDB
