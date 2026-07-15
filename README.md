@@ -11,8 +11,10 @@ An AI-assisted Security Operations Center (SOC) dashboard that analyzes raw secu
 ## 🔗 Live Demo
 https://soc-assistant-pro-1.onrender.com/
 
+*Note: First load may take 30-60s if the demo has been idle (free-tier hosting spins down after inactivity).*
+
 ## 🛠️ Technology Stack
-- **AI:** Groq API (`llama-3.1-8b-instant`) for analysis, `sentence-transformers` (`all-MiniLM-L6-v2`) for local embeddings
+- **AI:** Groq API (`llama-3.1-8b-instant`) for analysis, scikit-learn TF-IDF for lightweight embeddings
 - **Vector Store:** ChromaDB
 - **Dashboard:** Streamlit
 - **Language:** Python
@@ -58,8 +60,15 @@ soc_assistant/
 └── chroma_db/               # Vector store (generated)
 ```
 
-## 🔗 Live Demo
-[Add your Streamlit Community Cloud link here once deployed]
+## 🔄 Architecture Decisions
+
+This project was originally built with Ollama (local LLM) and a Next.js + FastAPI split architecture. It was later redesigned for free-tier cloud hosting:
+
+- **Ollama → Groq API**: Local LLM inference isn't feasible on free hosting (insufficient RAM/compute). Swapped to Groq's hosted API for fast, free-tier-friendly inference while keeping the same RAG pipeline.
+- **sentence-transformers → TF-IDF**: PyTorch-based embeddings alone need 500MB+ RAM, exceeding free hosting limits. Switched to scikit-learn's TF-IDF vectorizer — lighter weight, appropriate for this project's small, fixed knowledge base.
+- **Next.js + FastAPI → Streamlit**: Simplified from a two-server architecture to a single Streamlit app, removing CORS/deployment complexity for a project of this scope.
+
+These changes reduced peak memory usage from 500MB+ to ~230MB, enabling deployment on Render's free tier.
 
 ## 📝 Notes
 Built for educational purposes as a SOC simulation. All detection logic is rule-based/behavioral; the AI layer explains findings rather than replacing the detection engine.
